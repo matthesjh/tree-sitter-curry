@@ -44,7 +44,7 @@
     "@stylistic/eslint-plugin": "^6.0.1",
     "eslint": "^10.15.0",
     "prebuildify": "^6.0.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tree-sitter": "^0.25.1",
     "tree-sitter-cli": "^0.27.2"
   },
