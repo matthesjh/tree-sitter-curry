@@ -42,7 +42,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.0.1",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "prebuildify": "^6.0.1",
     "prettier": "^3.10.2",
     "tree-sitter": "^0.25.1",
