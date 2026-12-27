@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 0.0.5 (2026-12-27)
+
 - Requires Node.js version 24 or later
 - Updated `tree-sitter` to version 0.27.3
 
