@@ -9,7 +9,7 @@ license = "MIT"
 name = "tree-sitter-curry"
 readme = "README.md"
 repository = "https://github.com/matthesjh/tree-sitter-curry.git"
-version = "0.0.4"
+version = "0.0.5"
 
 build = "bindings/rust/build.rs"
 include = [ "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE" ]

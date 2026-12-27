@@ -6,14 +6,16 @@
       "camelcase": "Curry",
       "title": "Curry",
       "scope": "source.curry",
-      "file-types": ["curry"],
+      "file-types": [
+        "curry"
+      ],
       "injection-regex": "^curry$",
       "first-line-regex": "#!.*\\bruncurry$",
       "class-name": "TreeSitterCurry"
     }
   ],
   "metadata": {
-    "version": "0.0.4",
+    "version": "0.0.5",
     "license": "MIT",
     "description": "Curry grammar for tree-sitter",
     "authors": [

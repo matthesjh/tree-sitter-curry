@@ -16,7 +16,7 @@ license.text = "MIT"
 name = "tree-sitter-curry"
 readme = "README.md"
 requires-python = ">=3.10"
-version = "0.0.4"
+version = "0.0.5"
 
 [project.urls]
 Homepage = "https://github.com/matthesjh/tree-sitter-curry"
