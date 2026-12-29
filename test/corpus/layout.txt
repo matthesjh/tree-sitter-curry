@@ -1,0 +1,85 @@
+=====================================
+Top-Level Declarations Without Module
+=====================================
+
+import Char
+import List
+
+---
+
+(module
+  (import_declaration
+    (module_identifier))
+  (import_declaration
+    (module_identifier)))
+
+==================================
+Top-Level Declarations With Module
+==================================
+
+module Test where
+
+import Char
+import List
+
+---
+
+(module
+  (module_identifier)
+  (import_declaration
+    (module_identifier))
+  (import_declaration
+    (module_identifier)))
+
+==================
+Local Declarations
+==================
+
+f x = y
+  where
+    y = x
+    z = x
+
+g = 1
+
+---
+
+(module
+  (equation
+    (function_lhs
+      (function_identifier)
+      (simple_pattern
+        (variable_identifier)))
+    (function_rhs
+      (expression
+        (infix_expression
+          (no_operator_expression
+            (basic_expression
+              (variable_identifier)))))
+      (equation
+        (function_lhs
+          (function_identifier))
+        (function_rhs
+          (expression
+            (infix_expression
+              (no_operator_expression
+                (basic_expression
+                  (variable_identifier)))))))
+      (equation
+        (function_lhs
+          (function_identifier))
+        (function_rhs
+          (expression
+            (infix_expression
+              (no_operator_expression
+                (basic_expression
+                  (variable_identifier)))))))))
+  (equation
+    (function_lhs
+      (function_identifier))
+    (function_rhs
+      (expression
+        (infix_expression
+          (no_operator_expression
+            (basic_expression
+              (int))))))))

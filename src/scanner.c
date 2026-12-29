@@ -24,7 +24,7 @@ static unsigned scanner_serialize(struct Scanner *self, char *buffer) {
     if (self->indent_length_stack.size > 0) {
         uint16_t
             *iter = array_front(&self->indent_length_stack),
-            *end = array_back(&self->indent_length_stack);
+            *end = array_back(&self->indent_length_stack) + 1;
 
         for (; iter != end && i < TREE_SITTER_SERIALIZATION_BUFFER_SIZE; ++iter) {
             buffer[i++] = *iter;

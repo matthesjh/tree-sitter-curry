@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed the scanner forgetting the indentation of the innermost layout block
+
 ## 0.0.5 (2026-12-27)
 
 - Requires Node.js version 24 or later
