@@ -13,6 +13,45 @@ import List
   (import_declaration
     (module_identifier)))
 
+===============================
+Main Declaration Without Module
+===============================
+
+main = 1
+foo = 2
+bar = 3
+
+---
+
+(module
+  (equation
+    (function_lhs
+      (function_identifier))
+    (function_rhs
+      (expression
+        (infix_expression
+          (no_operator_expression
+            (basic_expression
+              (int)))))))
+  (equation
+    (function_lhs
+      (function_identifier))
+    (function_rhs
+      (expression
+        (infix_expression
+          (no_operator_expression
+            (basic_expression
+              (int)))))))
+  (equation
+    (function_lhs
+      (function_identifier))
+    (function_rhs
+      (expression
+        (infix_expression
+          (no_operator_expression
+            (basic_expression
+              (int))))))))
+
 ==================================
 Top-Level Declarations With Module
 ==================================

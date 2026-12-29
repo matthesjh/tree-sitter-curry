@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Fixed the scanner forgetting the indentation of the innermost layout block
+- Fixed the layout of files without a module header that start with a name like `main`
 
 ## 0.0.5 (2026-12-27)
 

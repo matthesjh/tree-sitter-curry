@@ -85,6 +85,8 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
             skip(lexer);
         }
 
+        uint32_t column = lexer->get_column(lexer);
+
         if (lexer->lookahead == '{' || lexer->lookahead == '-') {
             skip(lexer);
 
@@ -98,7 +100,6 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
         }
 
         if (!lexer->eof(lexer)) {
-            uint32_t column = lexer->get_column(lexer);
             array_push(&self->indent_length_stack, column);
         }
 
