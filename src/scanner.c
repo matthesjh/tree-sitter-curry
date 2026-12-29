@@ -9,7 +9,8 @@ enum TokenType {
     LAYOUT_CLOSE_BRACE,
     ARROW,
     QUALIFIED_MODULE_DOT,
-    INITIALIZE_LAYOUT
+    INITIALIZE_LAYOUT,
+    COMMENT
 };
 
 struct Scanner {
@@ -77,6 +78,40 @@ static bool isolated_sequence(TSLexer *lexer, const char *sequence) {
     return lexer->lookahead == 0 || iswspace(lexer->lookahead);
 }
 
+// Scans the rest of a multi-line comment, which can contain other multi-line comments.
+static bool scan_multi_line_comment(TSLexer *lexer) {
+    uint32_t depth = 1;
+
+    while (depth > 0) {
+        if (lexer->eof(lexer)) {
+            return false;
+        }
+
+        if (lexer->lookahead == '{') {
+            advance(lexer);
+
+            if (lexer->lookahead == '-') {
+                advance(lexer);
+                depth++;
+            }
+        } else if (lexer->lookahead == '-') {
+            advance(lexer);
+
+            if (lexer->lookahead == '}') {
+                advance(lexer);
+                depth--;
+            }
+        } else {
+            advance(lexer);
+        }
+    }
+
+    lexer->mark_end(lexer);
+    lexer->result_symbol = COMMENT;
+
+    return true;
+}
+
 static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid_symbols) {
     if (valid_symbols[INITIALIZE_LAYOUT]) {
         lexer->mark_end(lexer);
@@ -87,7 +122,15 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
 
         uint32_t column = lexer->get_column(lexer);
 
-        if (lexer->lookahead == '{' || lexer->lookahead == '-') {
+        if (lexer->lookahead == '{') {
+            advance(lexer);
+
+            if (lexer->lookahead == '-') {
+                advance(lexer);
+
+                return lexer->lookahead != '#' && scan_multi_line_comment(lexer);
+            }
+        } else if (lexer->lookahead == '-') {
             skip(lexer);
 
             if (lexer->lookahead == '-') {
@@ -143,13 +186,13 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
         uint32_t column = lexer->get_column(lexer);
 
         if (lexer->lookahead == '{') {
-            skip(lexer);
+            advance(lexer);
 
             if (lexer->lookahead == '-') {
-                skip(lexer);
+                advance(lexer);
 
                 if (lexer->lookahead != '#') {
-                    return false;
+                    return scan_multi_line_comment(lexer);
                 }
             } else {
                 return false;
@@ -188,6 +231,9 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
     }
 
     lexer->mark_end(lexer);
+
+    // The checks for `in` and `->` can consume the start of the next token, which rules out a comment.
+    bool comment_can_follow = lexer->lookahead == '{' || iswspace(lexer->lookahead);
 
     if (lexer->lookahead == ')') {
         if (valid_symbols[LAYOUT_SEMICOLON]) {
@@ -281,10 +327,26 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
     }
 
     if (lexer->lookahead != '\n') {
+        if (comment_can_follow) {
+            while (iswspace(lexer->lookahead)) {
+                skip(lexer);
+            }
+
+            if (lexer->lookahead == '{') {
+                advance(lexer);
+
+                if (lexer->lookahead == '-') {
+                    advance(lexer);
+
+                    return lexer->lookahead != '#' && scan_multi_line_comment(lexer);
+                }
+            }
+        }
+
         return false;
     }
 
-    advance(lexer);
+    skip(lexer);
 
     bool next_token_is_comment = false;
     uint32_t indent_length = 0;
@@ -292,13 +354,15 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
     for (;;) {
         if (lexer->lookahead == '\n') {
             indent_length = 0;
-            advance(lexer);
+            skip(lexer);
         } else if (lexer->lookahead == ' ') {
             indent_length++;
-            advance(lexer);
+            skip(lexer);
         } else if (lexer->lookahead == '\t') {
             indent_length += 8;
-            advance(lexer);
+            skip(lexer);
+        } else if (iswspace(lexer->lookahead)) {
+            skip(lexer);
         } else if (lexer->lookahead == 0) {
             if (valid_symbols[LAYOUT_SEMICOLON]) {
                 lexer->result_symbol = LAYOUT_SEMICOLON;
@@ -321,7 +385,10 @@ static bool scanner_scan(struct Scanner *self, TSLexer *lexer, const bool *valid
 
                 if (lexer->lookahead == '-') {
                     advance(lexer);
-                    next_token_is_comment = lexer->lookahead != '#';
+
+                    if (lexer->lookahead != '#') {
+                        return comment_can_follow && scan_multi_line_comment(lexer);
+                    }
                 }
             }
 

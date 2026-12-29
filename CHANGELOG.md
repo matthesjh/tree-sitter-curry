@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Added support for nested multi-line comments
 - Fixed the scanner forgetting the indentation of the innermost layout block
 - Fixed the layout of files without a module header that start with a name like `main`
 

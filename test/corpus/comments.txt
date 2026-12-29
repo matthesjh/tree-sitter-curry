@@ -1,0 +1,165 @@
+============
+Line Comment
+============
+
+import Char -- {- not a multi-line comment
+import List
+
+---
+
+(module
+  (import_declaration
+    (module_identifier))
+  (comment)
+  (import_declaration
+    (module_identifier)))
+
+==================
+Multi-Line Comment
+==================
+
+import Char
+{- first
+   second -}
+import List
+
+---
+
+(module
+  (import_declaration
+    (module_identifier))
+  (comment)
+  (import_declaration
+    (module_identifier)))
+
+=========================
+Nested Multi-Line Comment
+=========================
+
+import Char
+{- a {- b {- c -} -} {- d
+  -} e -}
+import List
+
+---
+
+(module
+  (import_declaration
+    (module_identifier))
+  (comment)
+  (import_declaration
+    (module_identifier)))
+
+=======================================
+Nested Multi-Line Comment Before Module
+=======================================
+
+{- a {- b -} c -}
+
+module Test where
+
+---
+
+(module
+  (comment)
+  (module_identifier))
+
+======================================
+Nested Multi-Line Comment After Module
+======================================
+
+module Test where {- a {- b -} c -}
+
+import Char
+import List
+
+---
+
+(module
+  (module_identifier)
+  (comment)
+  (import_declaration
+    (module_identifier))
+  (import_declaration
+    (module_identifier)))
+
+============================================
+Nested Multi-Line Comment Inside Declaration
+============================================
+
+import Char {- a {- b -} c -} (ord)
+import List
+
+---
+
+(module
+  (import_declaration
+    (module_identifier)
+    (comment)
+    (import_spec
+      (import
+        (function_identifier))))
+  (import_declaration
+    (module_identifier)))
+
+===============================================
+Nested Multi-Line Comment With Less Indentation
+===============================================
+
+module Test where
+
+  import Char
+{- a {- b -} c -}
+  import List
+
+---
+
+(module
+  (module_identifier)
+  (import_declaration
+    (module_identifier))
+  (comment)
+  (import_declaration
+    (module_identifier)))
+
+==============================
+Multi-Line Comment With Dashes
+==============================
+
+module Test where
+
+  import Char
+{---- a ----}
+  import List
+{---}
+  import Maybe
+
+---
+
+(module
+  (module_identifier)
+  (import_declaration
+    (module_identifier))
+  (comment)
+  (import_declaration
+    (module_identifier))
+  (comment)
+  (import_declaration
+    (module_identifier)))
+
+==============================
+Multi-Line Comment With Pragma
+==============================
+
+{- {-# LANGUAGE RankNTypes #-} -}
+{-# LANGUAGE RankNTypes #-}
+
+import Char
+
+---
+
+(module
+  (comment)
+  (pragma)
+  (import_declaration
+    (module_identifier)))

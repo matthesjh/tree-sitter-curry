@@ -29,6 +29,7 @@ export default grammar({
     '->',
     $._qualified_module_dot,
     $._initialize_layout,
+    $.comment,
   ],
 
   word: $ => $._identifier,
@@ -265,6 +266,7 @@ export default grammar({
 
     wildcard: $ => '_',
 
+    // The external scanner matches multi-line comments with balanced delimiters.
     comment: $ =>
       token(
         choice(
