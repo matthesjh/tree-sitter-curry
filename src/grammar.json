@@ -4775,6 +4775,10 @@
     {
       "type": "SYMBOL",
       "name": "_initialize_layout"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "comment"
     }
   ],
   "inline": [],
